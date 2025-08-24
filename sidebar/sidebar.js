@@ -43,7 +43,7 @@ logoutButton.addEventListener('click', () => {
 let timeOutId;
 let searchTitleTimeoutId;
 let count = 0;
-const delay = 600;
+const delay = 400;
 
 function askforSearchData(dataSearch) {
     searchBookmarkList.innerHTML = '';
@@ -69,6 +69,20 @@ searchKeyword.addEventListener('input', () => {
             browser.runtime.sendMessage({ action: "searchTitle", message: keyword }, (response) => {
                 if (response.action === "searchTitle" && response.status === "Succeed") {
                     askforSearchData(response.data);
+                    timeOutId = setTimeout(async () => {
+                        try {
+                            browser.runtime.sendMessage({ action: "searchKey", message: keyword }, async (response) => {
+                                if (response.action === "searchKey" && response.status === "Succeed") {
+                                    const data = response.data;
+                                    askforSearchData(data);
+                                } else {
+                                    console.log("message");
+                                }
+                            });
+                        } catch (err) {
+                            console.error('搜索出错:', err);
+                        }
+                    }, delay);
                 } else {
                     console.log("searchTitle failed:", response);
                 }
@@ -76,19 +90,5 @@ searchKeyword.addEventListener('input', () => {
         } catch (err) {
             console.error('searchTitle 出错:', err);
         }
-    }, 100);
-    timeOutId = setTimeout(async () => {
-        try {
-            browser.runtime.sendMessage({ action: "searchKey", message: keyword }, async (response) => {
-                if (response.action === "searchKey" && response.status === "Succeed") {
-                    const data = response.data;
-                    askforSearchData(data);
-                } else {
-                    console.log("message");
-                }
-            });
-        } catch (err) {
-            console.error('搜索出错:', err);
-        }
-    }, delay);
+    }, 300);
 });

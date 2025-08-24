@@ -68,6 +68,7 @@ function nodeCreate(node) {
     if ((node.type || '').toLowerCase() === 'folder') {
         const label = document.createElement('span');
         label.className = "folder";
+        li.classList.toggle('open');
 
         const arrow = document.createElement('span');
         arrow.className = "arrow";
