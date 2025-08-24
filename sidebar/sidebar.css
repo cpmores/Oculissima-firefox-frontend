@@ -1,0 +1,313 @@
+@font-face {
+    font-family: 'MiSans';
+    src: url('/fonts/MiSans/MiSans/woff2/MiSans-Regular.woff2') format('woff2'),
+        url('/fonts/MiSans/MiSans/woff/MiSans-Regular.woff') format('woff'),
+        url('/fonts/MiSans/MiSans/ttf/MiSans-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'MiSans Bold';
+    src: url('/fonts/MiSans/MiSans/woff2/MiSans-Bold.woff2') format('woff2'),
+        url('/fonts/MiSans/MiSans/woff/MiSans-Bold.woff') format('woff'),
+        url('/fonts/MiSans/MiSans/ttf/MiSans-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: bold;
+}
+
+body {
+    width: 100%;
+    min-height: 400px;
+    padding: 15px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #F8F9FA;
+    margin: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family:
+        'MiSans';
+}
+
+h1 {
+    margin: 0 0 10px 0;
+    color: #333;
+}
+
+a.bookmark {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.typing-title {
+    font-family: 'MiSans Bold', sans-serif;
+    font-size: 2.2rem;
+    display: inline-block;
+}
+
+.blinking-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1.4em;
+    margin-left: 2px;
+    animation: blink 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        transform: translateY(2px);
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(-3px);
+        opacity: 0.7;
+    }
+}
+
+
+p {
+    font-size: 0.9em;
+    color: #666;
+    margin: 0 0 15px 0;
+}
+
+.groupButton {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-family: 'MiSans';
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    color: #333;
+    width: 50%;
+    max-width: 250px;
+    text-align: center;
+    font-weight: 600;
+
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.1),
+        inset 0 1px 1px rgba(255, 255, 255, 0.3);
+
+    transition: all 0.3s ease;
+}
+
+.groupButton:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.15),
+        inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.groupButton:active {
+    transform: translateY(0);
+    box-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.1),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.profileButton {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-family: 'MiSans';
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    color: #333;
+    width: 90%;
+    text-align: center;
+    font-weight: 600;
+
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.1),
+        inset 0 1px 1px rgba(255, 255, 255, 0.3);
+
+    transition: all 0.3s ease;
+}
+
+.profileButton:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.15),
+        inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.profileButton:active {
+    transform: translateY(0);
+    box-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.1),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.tree {
+    margin: 20px 0;
+    width: 100%;
+    padding: 0 0 0 5px;
+    list-style: none;
+    overflow-y: auto;
+    max-height: 900px;
+}
+
+.tree li.folder>ol {
+    list-style: none;
+    padding-left: 0;
+    margin-left: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.tree li.folder.open>ol {
+    display: block;
+    list-style: none;
+    padding-left: 0;
+    margin-left: 13px;
+    max-height: 1000px;
+    transition: max-height 0.3s ease-in;
+}
+
+.tree li.folder>span.folder {
+    cursor: pointer;
+    display: flex;
+    font-weight: bold;
+    font-size: 1.2em;
+    font-family: 'MiSans';
+    margin: 6px 0;
+    padding-left: 13px;
+    border-bottom: 1px solid #ddd;
+    color: #333;
+    transition: all 0.2s ease;
+}
+
+.tree li.folder>span.folder:hover {
+    color: #005ba1;
+}
+
+.tree li.bookmark {
+    padding-left: 0;
+    margin-left: 0;
+    text-align: left;
+}
+
+.tree li.bookmark>a {
+    display: block;
+    padding: 0 0 0 13px;
+    margin: 8px 0;
+    text-decoration: none;
+    font-size: 1.1em;
+    font-family: 'MiSans';
+    color: #344E41;
+    transition: all 0.2s ease;
+}
+
+.tree li.bookmark>a:hover {
+    text-decoration: underline;
+    padding-left: 18px;
+    color: #A3B18A;
+}
+
+.tree li.folder.open>ol {
+    position: relative;
+    margin-left: 13px;
+    padding-left: 13px;
+}
+
+.tree li.folder.open>ol::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: #ddd;
+    transition: all 0.3s ease;
+}
+
+
+.search-line {
+    width: 95%;
+    padding: 10px 16px;
+    font-size: 14px;
+    border: 1px solid #e0e0e0;
+    border-radius: 24px;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    background-color: #fff;
+    color: #333;
+    margin: 1.2em;
+}
+
+.search-line:focus {
+    border-color: #4285f4;
+    box-shadow: 0 2px 8px rgba(66, 133, 244, 0.2);
+}
+
+.search-line::placeholder {
+    color: #999;
+}
+
+.profileBox {
+    width: 95%;
+    margin: 10px auto;
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid #e5e5e5;
+    border-radius: 19px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: space-between;
+    opacity: 1;
+    max-height: 100px;
+    overflow: hidden;
+}
+
+.profileBox.hide {
+    display: none;
+}
+
+.profileBox:hover {
+    border-color: #0070f3;
+}
+
+.profileDrop {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 50%;
+}
+
+.profileBox .profileDrop .avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #ddd;
+    object-fit: cover;
+    border: 1px solid #e5e5e5;
+}
+
+.profileBox .profileDrop .username {
+    font-family: 'MiSans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333;
+    overflow: hidden;
+}

@@ -1,0 +1,58 @@
+.context-menu {
+    position: absolute;
+    background-color: #F8F9FA;
+    border: 1px solid #ccc;
+    border-radius: 1em;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    min-width: 120px;
+}
+
+.context-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.context-menu li {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+
+.context-menu li {
+    --li-normal-fg: #333;
+    --li-hover-bg: #333;
+    --li-hover-fg: white;
+
+    color: var(--li-normal-fg);
+    background-color: transparent;
+}
+
+.context-menu .divider {
+    height: 0;
+    margin: 6px 12px;
+    border: none;
+    border-top: 1px solid rgba(0, 0, 0, .08);
+    pointer-events: none;
+}
+
+.context-menu li .underline {
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 1px;
+}
+
+.context-menu li:hover {
+    background-color: var(--li-hover-bg);
+    color: var(--li-hover-fg);
+}
+
+.first-pop {
+    border-top-left-radius: 1em;
+    border-top-right-radius: 1em;
+}
+
+.last-pop {
+    border-bottom-left-radius: 1em;
+    border-bottom-right-radius: 1em;
+}

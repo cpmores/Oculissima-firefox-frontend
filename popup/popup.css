@@ -1,0 +1,257 @@
+@font-face {
+    font-family: 'MiSans';
+    src: url('/fonts/MiSans/MiSans/woff2/MiSans-Regular.woff2') format('woff2'),
+        url('/fonts/MiSans/MiSans/woff/MiSans-Regular.woff') format('woff'),
+        url('/fonts/MiSans/MiSans/ttf/MiSans-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'MiSans Bold';
+    src: url('/fonts/MiSans/MiSans/woff2/MiSans-Bold.woff2') format('woff2'),
+        url('/fonts/MiSans/MiSans/woff/MiSans-Bold.woff') format('woff'),
+        url('/fonts/MiSans/MiSans/ttf/MiSans-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: bold;
+}
+
+body {
+    width: 500px;
+    height: 500px;
+    padding: 0;
+    font-family: 'MiSans', 'Segoe UI', Roboto, sans-serif;
+    background-color: #F8F9FA;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 90%;
+    height: 90%;
+    margin-top: 3vh;
+    margin-bottom: 3vh;
+    padding: 15px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: left;
+}
+
+h1 {
+    width: 100%;
+    font-size: 1.5em;
+    margin: 10px 0 5px 0;
+    margin-bottom: 0.5em;
+    color: #333;
+    font-family: 'MiSans Bold';
+    border: none;
+    padding: 0;
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.hint {
+    font-size: 0.9em;
+    color: #666;
+    margin: 0.7em;
+    border: none;
+    text-align: left;
+}
+
+
+button {
+    background-color: #f0f0f0;
+    color: #333;
+    border: 1px solid #ddd;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 5px 0;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    outline: none;
+}
+
+button:hover {
+    background-color: #e0e0e0;
+    border-color: #ccc;
+}
+
+.register-buttons {
+    display: flex;
+    flex-direction: row;
+    gap: 3em;
+    min-height: 10%;
+}
+
+.login {
+    margin: 10px 0;
+    max-width: 200px;
+}
+
+.register {
+    margin: 10px 0;
+    width: 10em;
+    max-height: 3em;
+    min-height: 2.5em;
+    text-align: center;
+}
+
+.inputCount {
+    margin: 10px 0;
+    width: 95%;
+    height: 2.3em;
+    font-size: 1.1em;
+    border: none;
+    border-bottom: 1px solid #ccc;
+    background-color: transparent;
+    padding: 0;
+    outline: none;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    width: 95%;
+    margin: 20px;
+    margin-bottom: 0;
+    align-items: flex-start;
+}
+
+.location {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.locationLabel {
+    margin-bottom: 5px;
+    white-space: nowrap;
+    text-align: left;
+    color: #666;
+}
+
+.locationSelect,
+.locationName {
+    width: 100%;
+    margin: 10px auto;
+}
+
+.locationName {
+    width: 100%;
+    height: 2.0em;
+    font-size: 1em;
+    border: none;
+    border-bottom: 1px solid #ccc;
+    background-color: transparent;
+    padding: 0;
+    outline: none;
+}
+
+
+.save-buttons {
+    margin: 20px;
+    margin-top: 25px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.save-button {
+    margin: 0 20px;
+    width: 30%;
+}
+
+.want-button {
+    background-color: #444;
+    color: whitesmoke;
+}
+
+button.want-button:hover,
+.want-button:hover {
+    background-color: #333 !important;
+}
+
+button.want-button:disabled,
+.want-button:disabled {
+    background-color: #888 !important;
+    cursor: not-allowed !important;
+}
+
+.verifyContainer {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    width: 95%;
+}
+
+#reg-email-verifycode {
+    flex: 1;
+    /* 输入框占据剩余空间 */
+    /* padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1em;
+    outline: none;
+    transition: border-color 0.3s; */
+}
+
+#reg-email-verifycode:focus {
+    border: none;
+    border-bottom: 1px solid #ccc;
+    background-color: transparent;
+    padding: 0;
+    outline: none;
+}
+
+#register-email-send {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-family: 'MiSans';
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    color: #333;
+    width: 30%;
+    max-width: 150px;
+    text-align: center;
+    font-weight: 600;
+
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.1),
+        inset 0 1px 1px rgba(255, 255, 255, 0.3);
+
+    transition: all 0.3s ease;
+}
+
+#register-email-send:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.15),
+        inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+#register-email-send:active {
+    transform: translateY(0);
+    color: white;
+    background-color: #999;
+    box-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.1),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}

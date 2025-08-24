@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>My Extension Popup</title>
+        <link rel="stylesheet" href="popup.css" />
+        <link rel="stylesheet" href="selectric.css" />
+        <!-- selectize -->
+        <script src="../remoteJS/jquery-3.6.0.min.js"></script>
+        <link
+            rel="stylesheet"
+            href="../remoteJS/selectize.default.min.css"
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer" />
+        <script
+            src="../remoteJS/selectize.min.js"
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"></script>
+    </head>
+    <body>
+        <div id="login-container" class="container" style="display: flex;">
+            <h1>&#x2B50; Login</h1>
+            <input id="username" class="inputCount" placeholder="Email" />
+            <input id="password" class="inputCount" type="password"
+                placeholder="Password" />
+            <p class="hint">Login first to enable bookmark function</p>
+            <button id="login" class="login want-button">Sign in</button>
+            <button id="register" class="login">Sign up</button>
+        </div>
+        <div id="unlock-container" class="container" style="display: none;">
+            <h1>&#x2B50; Unlock</h1>
+            <input id="password-unlock" class="inputCount" type="password"
+                placeholder="Password" />
+            <p class="hint">Unlock first to enable bookmark function</p>
+            <button id="unlock" class="login want-button">Unlock</button>
+            <button id="back-to-login-unlock" class="login">Back to
+                Login</button>
+        </div>
+        <div id="register-container" class="container" style="display: none;">
+            <h1>&#x2B50; Register</h1>
+            <input id="reg-username" class="inputCount"
+                placeholder="Username" />
+            <input id="reg-email" class="inputCount"
+                placeholder="Email" />
+            <div class="verifyContainer">
+                <input id="reg-email-verifycode" class="inputCount"
+                    placeholder="Verification Number" />
+                <button id="register-email-send"
+                    class="register">Send Code</button>
+            </div>
+            <input id="reg-password" class="inputCount" type="password"
+                placeholder="Password" />
+            <input id="reg-confirm-password" class="inputCount" type="password"
+                placeholder="Confirm Password" />
+            <p class="hint">Create an account to enable bookmark function</p>
+            <div class="register-buttons">
+                <button id="submit-register"
+                    class="register want-button">Register</button>
+                <button id="back-to-login" class="register">Back to
+                    Login</button>
+            </div>
+        </div>
+        <div id="add-container" class="container" style="display: none;">
+            <h1>&#x2B50; Add Bookmark</h1>
+            <div class="control-group">
+                <div class="location">
+                    <label class="locationLabel">Location </label>
+                    <select id="select-console" class="locationSelect"
+                        placeholder="Select console..."></select>
+                </div>
+            </div>
+            <div class="control-group">
+                <div class="location">
+                    <label class="locationLabel">Name </label>
+                    <input id="save-name" class="locationName"
+                        placeholder="name" />
+                </div>
+            </div>
+            <div class="control-group">
+                <div class="location">
+                    <label class="locationLabel">URL </label>
+                    <input id="save-url" class="locationName"
+                        placeholder="url" />
+                </div>
+            </div>
+
+            <div class="save-buttons">
+                <button id="save-button-add"
+                    class="save-button want-button">save</button>
+                <button class="save-button close-popup">cancel</button>
+            </div>
+        </div>
+        <div id="add-folder-container" class="container"
+            style="display: none;">
+            <h1>&#x2B50; Add folder</h1>
+            <div class="control-group">
+                <div class="location">
+                    <label class="locationLabel">Location </label>
+                    <select id="select-add-folder" class="locationSelect"
+                        placeholder="Select console..."></select>
+                </div>
+            </div>
+            <div class="control-group">
+                <div class="location">
+                    <label class="locationLabel">Name </label>
+                    <input id="save-name-add-folder" class="locationName"
+                        placeholder="name" />
+                </div>
+            </div>
+            <div class="save-buttons">
+                <button id="save-button-add-folder"
+                    class="save-button want-button">save</button>
+                <button class="save-button close-popup">cancel</button>
+            </div>
+        </div>
+        <div id="add-bookmark-container" class="container"
+            style="display: none;">
+            <h1>&#x2B50; Add bookmark Folder</h1>
+            <div class="control-group">
+                <div class="location">
+                    <label class="locationLabel">Location </label>
+                    <select id="select-add-bookmark-folder"
+                        class="locationSelect"
+                        placeholder="Select console..."></select>
+                </div>
+            </div>
+            <div class="control-group">
+                <div class="location">
+                    <label class="locationLabel">Name </label>
+                    <input id="save-name-add-bookmark" class="locationName"
+                        placeholder="name" />
+                </div>
+            </div>
+            <div class="control-group">
+                <div class="location">
+                    <label class="locationLabel">URL </label>
+                    <input id="save-url-add-bookmark" class="locationName"
+                        placeholder="url" />
+                </div>
+            </div>
+            <div class="save-buttons">
+                <button id="save-button-add-bookmark"
+                    class="save-button want-button">save</button>
+                <button class="save-button close-popup">cancel</button>
+            </div>
+        </div>
+        <div id="edit-folder-container" class="container"
+            style="display: none;">
+            <h1>&#x2B50; Edit folder</h1>
+            <div class="control-group">
+                <div class="location">
+                    <label class="locationLabel">Location </label>
+                    <select id="select-folder-edit" class="locationSelect"
+                        placeholder="Select console..."></select>
+                </div>
+            </div>
+            <div class="control-group">
+                <div class="location">
+                    <label class="locationLabel">Name </label>
+                    <input id="save-name-edit-folder" class="locationName"
+                        placeholder="name" />
+                </div>
+            </div>
+
+            <div class="save-buttons">
+                <button id="save-button-edit-folder"
+                    class="save-button want-button">save</button>
+                <button class="save-button close-popup">cancel</button>
+            </div>
+        </div>
+        <div id="edit-bookmark-container" class="container"
+            style="display: none;">
+            <h1>&#x2B50; Edit Bookmark</h1>
+            <div class="control-group">
+                <div class="location">
+                    <label class="locationLabel">Location </label>
+                    <select id="select-bookmark-edit" class="locationSelect"
+                        placeholder="Select console..."></select>
+                </div>
+            </div>
+            <div class="control-group">
+                <div class="location">
+                    <label class="locationLabel">Name </label>
+                    <input id="save-name-edit-bookmark" class="locationName"
+                        placeholder="name" />
+                </div>
+            </div>
+
+            <div class="save-buttons">
+                <button id="save-button-edit-bookmark"
+                    class="save-button want-button">save</button>
+                <button class="save-button close-popup">cancel</button>
+            </div>
+        </div>
+        <script src="popup.js"></script>
+    </body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>My Extension Popup</title>
+        <link rel="stylesheet" href="sidebar.css" />
+        <link rel="stylesheet" href="context-menu.css" />
+        <link rel="stylesheet" href="prompt.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200..900&family=Readex+Pro:wght@160..700&display=swap"
+            rel="stylesheet">
+    </head>
+
+    <body>
+        <h1 class="typing-title"><span id="typed-text"></span><span class="blinking-cursor">🔸</span></h1>
+        <p>Click the button to perform an action!</p>
+        <button id="profileButton" class="profileButton">Profile</button>
+
+        <div id="profileBox" class="profileBox">
+            <div class="profileDrop">
+                <img class="avatar" src="../icons/Default-avatar.png" alt="User Avatar">
+                <span id="username"" class="username">User</span>
+            </div>
+             <!-- TODO -->
+            <button id="logout-button" class="groupButton">Logout</button>
+        </div>
+
+        <input id="search-keyword", class="search-line" placeholder="Keyword"> 
+
+        <label>
+            <select id="sort-select" style="display: none;">
+                <option value="title-asc">标题 A→Z</option>
+                <option value="title-desc">标题 Z→A</option>
+                <option value="date-desc">时间 新→旧</option>
+                <option value="date-asc">时间 旧→新</option>
+            </select>
+        </label>
+        <ol id="bookmark-list">
+        </ol>
+
+         <ol id="search-bookmark-list" style="display: none;">
+        </ol>
+
+        <div id="context-menu" class="context-menu" style="display: none;">
+            <ul>
+                <li id="edit-folder" class="first-pop">
+                    <span class="underline">E</span>dit Folder
+                </li>
+                <li id="delete-folder">
+                    <span class="underline">D</span>elete Folder
+                </li>
+                <li id="add-subfolder">
+                    <span class="underline">A</span>dd Folder
+                </li>
+                <li id="add-bookmark">
+                    <span class="underline">A</span>dd bookmark 
+                </li>
+                <hr class="divider"></hr>
+                <li id="edit-bookmark">
+                    <span class="underline">E</span>dit Bookmark
+                </li>
+                <li id="delete-bookmark">
+                    <span class="underline">D</span>elete Bookmark
+                </li>
+                <li class="close-popup last-pop">
+                    <span class="underline">C</span>ancel
+                </li>
+            </ul>
+        </div>
+        <div id="custom-prompt" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h3>Edit Folder Name</h3>
+                <input type="text" id="modal-input"
+                    placeholder="Enter folder name">
+                <div class="modal-buttons">
+                    <button id="modal-confirm">OK</button>
+                    <button id="modal-cancel">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <script src="sidebar.js"></script>
+        <script src="bookmark.js"></script>
+    </body>
+
+</html>
